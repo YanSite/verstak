@@ -36,6 +36,8 @@
 [hidden]{display:none!important}
 /* Метка «Концепт» — под корзиной справа, не на названии раздела в шапке. */
 html.cc-off concept-card{--cc-top:-200px}
+/* Карточка вещи на телефоне: метка на нижней панели между ценой и «В корзину» — наверху она закрывала текст. */
+@media (max-width:999px){html.cc-card:not(.cc-off) concept-card{--cc-top:auto;--cc-bottom:13px;--cc-right:auto;--cc-left:calc(50% - 22px)}}
 concept-card{--cc-font:'Ysabeau','PT Sans',system-ui,sans-serif;--cc-top:58px;--cc-right:10px}
 @media (min-width:1000px){concept-card{--cc-top:76px;--cc-right:46px}}
 /* type pairings: a «Верстак» (Spectral + JetBrains Mono), b «Резак» (Piazzolla + IBM Plex Mono), c «Клеймо» (Prata over Spectral + PT Mono), d «Бирка» (Ysabeau + IBM Plex Mono) */
@@ -107,6 +109,9 @@ button{font:inherit;color:inherit}
 .rail i{display:block;height:100%;width:0;background:var(--wax)}
 .count{position:absolute;z-index:21;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);font-variant-numeric:tabular-nums}
 .site.m .count{left:20px;top:66px}
+/* Название, разделы и счётчик над окном первых кадров: тёмный ореол, чтобы не сливались со светом. */
+.hud:not(.paper),.count:not(.paper){text-shadow:0 1px 3px rgba(22,17,13,.85),0 0 14px rgba(22,17,13,.6)}
+.count:not(.paper){color:var(--linen)}
 .site.d .count{left:56px;top:66px}
 .count.paper{color:var(--rind)}
 
@@ -378,7 +383,7 @@ function paperZone(m){
   var rows = BUY.map(function(b){return '<div class="dl-row reveal" style="padding:'+(m?'14px 0':'24px 0 40px')+'"><dt>'+b[0]+'</dt><dd style="font-size:'+(m?16:20)+'px;line-height:1.45">'+b[1]+'</dd></div>';}).join('');
   if(m) return '<section class="paperz" id="free" style="padding:100px 20px 48px;display:flex;flex-direction:column;gap:22px"><h2 class="h1 reveal" style="font-size:36px;line-height:1.08">Как купить</h2><p class="reveal" style="margin:0;font-size:17px;line-height:1.5;font-weight:300">Выберите вещь и положите в корзину. Вот что будет дальше.</p><dl style="margin:0;display:flex;flex-direction:column">'+rows+'</dl><a href="#" class="btn-dark reveal" data-go="i1" style="height:52px">Смотреть коллекцию</a></section>'+
    '<footer class="foot" style="padding:40px 20px 48px;display:flex;flex-direction:column;gap:18px"><p class="reveal" style="margin:0;font-size:28px;font-weight:300">Дратва</p><p class="reveal" style="margin:0;font-size:18px;font-weight:300;font-style:italic;color:var(--linen)">Сшито здесь.</p><nav class="mono" style="display:flex;flex-direction:column;font-size:12px;letter-spacing:.06em"><a href="#" data-go="i1" style="padding:12px 0">Коллекция</a><a href="#" data-go="ws" style="padding:12px 0">Мастерская</a><a href="#" data-go="free" style="padding:12px 0">Уход</a></nav><p class="mono reveal" style="margin:0;padding-top:16px;border-top:1px dashed rgba(201,163,106,.55);font-size:12px;letter-spacing:.04em;color:var(--wax)">Москва · мастерская открыта пн–сб, 11–19</p></footer>';
-  return '<section class="paperz" id="free" style="min-height:900px;box-sizing:border-box;padding:140px 56px 96px;display:grid;grid-template-columns:420px minmax(0,1fr);gap:72px;align-items:start">'+
+  return '<section class="paperz" id="free" style="box-sizing:border-box;padding:140px 56px 96px;display:grid;grid-template-columns:420px minmax(0,1fr);gap:72px;align-items:start">'+
    '<div style="display:flex;flex-direction:column;gap:20px"><p class="mono reveal" style="margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--oak)">Как купить</p><h2 class="h1 reveal" style="font-size:56px">Как купить</h2><p class="reveal" style="margin:0;font-size:20px;line-height:1.5;font-weight:300">Выберите вещь и положите в корзину. Вот что будет дальше.</p><a href="#" class="btn-dark reveal" data-go="grid" style="margin-top:20px;height:56px;width:280px">Смотреть коллекцию</a></div>'+
    '<dl style="margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px">'+rows+'</dl></section>'+
    '<footer class="foot" style="height:360px;box-sizing:border-box;padding:64px 56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:end"><div style="display:flex;flex-direction:column;gap:14px"><p class="reveal" style="margin:0;font-size:40px;font-weight:300">Дратва</p><p class="reveal" style="margin:0;font-size:22px;font-weight:300;font-style:italic;color:var(--linen)">Сшито здесь.</p><p class="mono reveal" style="margin:24px 0 0;padding-top:18px;border-top:1px dashed rgba(201,163,106,.55);font-size:13px;letter-spacing:.04em;color:var(--wax)">Москва · мастерская открыта пн–сб, 11–19</p></div><nav class="mono" style="display:flex;gap:40px;font-size:12px;letter-spacing:.08em;text-transform:uppercase"><a href="#" data-go="grid">Коллекция</a><a href="#" data-go="ws">Мастерская</a><a href="#" data-go="free">Уход</a></nav></footer>';
@@ -794,9 +799,9 @@ function wire(){
   site.addEventListener('touchcancel', function(){ tY=null; }, {passive:true});
   wireScale();
   // Бейдж «Концепт» уезжает за экран, пока открыты корзина и меню; окно карточки (например, при «Оформить») работает как обычно.
-  var ccSync = function(){ var mn=$('#menu'); document.documentElement.classList.toggle('cc-off', !$('#cartSheet').hidden || (!!mn && !mn.hidden)); };
+  var ccSync = function(){ var mn=$('#menu'), cd=$('#card'); document.documentElement.classList.toggle('cc-off', !$('#cartSheet').hidden || (!!mn && !mn.hidden)); document.documentElement.classList.toggle('cc-card', !!cd && !cd.hidden); };
   var ccObs = new MutationObserver(ccSync);
-  ['#cartSheet','#menu'].forEach(function(q){ var el=$(q); if(el) ccObs.observe(el,{attributes:true,attributeFilter:['hidden']}); });
+  ['#cartSheet','#menu','#card'].forEach(function(q){ var el=$(q); if(el) ccObs.observe(el,{attributes:true,attributeFilter:['hidden']}); });
   ccSync();
   site.addEventListener('click', function(e){
     var t = e.target.closest('[data-go],[data-back],.open-item,.tile,.add,#hudCart,#cardCart,#hudMenu,#menuClose,#cardBack,[data-cart-close],[data-q],#checkout,#backdrop');
