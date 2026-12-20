@@ -8,10 +8,10 @@
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:url" content="https://yansite.github.io/verstak/">
+<meta property="og:url" content="https://verstak.pokaz.site/">
 <meta property="og:title" content="Дратва — Концепт сайта мастерской кожаных вещей">
 <meta property="og:description" content="Концепт сайта мастерской кожаных вещей. Шов, торец и то, какой вещь станет через годы. Сделала команда «Есть что показать».">
-<meta property="og:image" content="https://yansite.github.io/verstak/og.jpg">
+<meta property="og:image" content="https://verstak.pokaz.site/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,7 +21,8 @@
 <link rel="preload" as="image" href="img/hero-d.jpg" media="(min-width: 1000px)">
 <title>Дратва — Концепт сайта мастерской кожаных вещей · Есть что показать</title>
 <link rel="preload" as="font" type="font/woff2" href="fonts/ysabeau-normal-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="fonts/fonts.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="fonts/fonts.css"></noscript>
 <style>
 /* Дратва. Сайт рисуется в логическом кадре 390 px (телефон) или 1440 px (компьютер) и масштабируется по ширине окна. */
 :root{
@@ -34,12 +35,14 @@
   color-scheme:dark;
 }
 [hidden]{display:none!important}
-/* Метка «Концепт» — под корзиной справа, не на названии раздела в шапке. */
-html.cc-off concept-card{--cc-top:-200px}
-/* Карточка вещи на телефоне: метка на нижней панели между ценой и «В корзину» — наверху она закрывала текст. */
-@media (max-width:999px){html.cc-card:not(.cc-off) concept-card{--cc-top:auto;--cc-bottom:13px;--cc-right:auto;--cc-left:calc(50% - 22px)}}
-concept-card{--cc-font:'Ysabeau','PT Sans',system-ui,sans-serif;--cc-top:58px;--cc-right:10px}
-@media (min-width:1000px){concept-card{--cc-top:76px;--cc-right:46px}}
+/* Шапка масштабируется вместе со сценой, метка сохраняет область нажатия 44 px. */
+concept-card{--cc-font:'Ysabeau','PT Sans',system-ui,sans-serif;--cc-top:calc(42 * var(--unit) - 22px + env(safe-area-inset-top,0px));--cc-right:calc(50% - 29 * var(--unit));--cc-info:none}
+html.cc-off concept-card{--cc-display:none}
+html.cc-card concept-card{--cc-top:calc(32 * var(--unit) - 22px + env(safe-area-inset-top,0px));--cc-right:calc(50% - 31px)}
+.card>header{position:sticky;top:0;z-index:2;background:var(--paper)}
+@media (min-width:1000px){
+  html:not(.cc-off) concept-card{--cc-top:calc(40 * var(--unit) - 22px + env(safe-area-inset-top,0px));--cc-left:calc(230 * var(--unit));--cc-right:auto;--cc-info:inline}
+}
 /* type pairings: a «Верстак» (Spectral + JetBrains Mono), b «Резак» (Piazzolla + IBM Plex Mono), c «Клеймо» (Prata over Spectral + PT Mono), d «Бирка» (Ysabeau + IBM Plex Mono) */
 :root[data-font="b"]{--serif:'Piazzolla','PT Serif',Georgia,serif;--display:'Piazzolla','PT Serif',Georgia,serif;--mono:'IBM Plex Mono','PT Mono',ui-monospace,monospace}
 :root[data-font="c"]{--serif:'Spectral','PT Serif',Georgia,serif;--display:'Prata','PT Serif',Georgia,serif;--mono:'PT Mono',ui-monospace,monospace}
@@ -229,6 +232,223 @@ button{font:inherit;color:inherit}
 <style>html,body{margin:0;height:100%}img{max-width:100%}</style>
 </head>
 <body>
+<!-- boot:start -->
+<style>
+  #boot {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 16px;
+    border: 0;
+    outline: none;
+    text-align: center;
+    overscroll-behavior: contain;
+    touch-action: pinch-zoom;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 14px/1.4 var(--face);
+    z-index: 2147483647;
+  }
+  #boot[open] {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 24px;
+  }
+  #boot::backdrop {
+    background: transparent;
+  }
+  #boot .signature {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-size: clamp(42px, 8vmin, 76px);
+  }
+  #boot svg {
+    display: block;
+    width: min(34vw, 16vh, 138px);
+    height: auto;
+    overflow: visible;
+  }
+  #boot .note {
+    font: 400 14px/1.4 var(--face);
+    letter-spacing: 0.015em;
+  }
+  #boot .note span {
+    opacity: 0.82;
+  }
+  #boot button {
+    margin: 4px 6px 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: inherit;
+    font: inherit;
+    padding: 10px;
+  }
+  #boot button:focus-visible {
+    outline: 2px solid currentColor;
+  }
+  #boot [hidden] {
+    display: none;
+  }
+  #boot.preview {
+    background: transparent;
+    pointer-events: none;
+    z-index: 10;
+    align-content: end;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  #boot.preview .signature {
+    display: none;
+  }
+  #boot.preview .note {
+    background: var(--paper);
+    padding: 8px 18px;
+    border-radius: 20px;
+  }
+  #boot.preview button {
+    pointer-events: auto;
+  }
+  #boot.preview ~ #cover:not(.done) {
+    pointer-events: auto;
+  }
+  #boot.preview ~ :is(x-dc, #dc-root) {
+    interactivity: inert;
+  }
+  #boot:not([open]) {
+    display: none;
+  }
+  #boot{--paper:#16110d;--ink:#e6dcc8;--face:var(--display);--track:#303a4c;--accent:#ffd39c}
+#boot progress{display:block;width:min(64vw,280px);height:3px;margin:16px auto 4px;appearance:none;border:0;background:var(--track);accent-color:var(--accent)}
+#boot progress::-webkit-progress-bar{background:var(--track)}
+#boot progress::-webkit-progress-value{background:var(--accent)}
+#boot progress::-moz-progress-bar{background:var(--accent)}
+#boot button{color:var(--accent);min-height:44px}
+#boot .signature{font-weight:400;gap:8px;letter-spacing:-.02em}
+#boot svg{width:min(69vw,40vh,330px);order:2}
+#boot .thread{stroke-dasharray:240;animation:stitch 3s ease-in-out infinite}
+@keyframes stitch{0%,100%{stroke-dashoffset:175}60%,72%{stroke-dashoffset:0}}
+  @media (prefers-reduced-motion: reduce) {
+    #boot * {
+      animation: none !important;
+    }
+  }
+</style>
+<dialog id="boot" aria-labelledby="boot-title">
+  <div class="signature">
+    <svg aria-hidden="true" viewBox="0 0 284 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path stroke="#b08a5a" stroke-dasharray="6 6" d="M5 33H280" opacity=".6"/>
+<path stroke="#c9a36a" stroke-width="1.7" class="thread" d="M5 33H111C140 33 136 5 163 6S184 41 211 26"/>
+<path stroke="#f2ebdd" stroke-width="1.4" d="M211 26l67-20-67 24q-7 1 0-4Z"/></svg>
+    <div id="boot-title">Дратва</div>
+  </div>
+  <div class="note">
+    <span role="status">Загрузка…</span>
+    <div hidden>
+      <button type="button">Обновить</button><button type="button" hidden>Продолжить</button>
+    </div>
+  </div>
+</dialog>
+<script>
+  window.firstFrame = (() => {
+    const screen = document.getElementById("boot");
+    const message = screen.querySelector("[role=status]");
+    const actions = message.nextElementSibling;
+    const [retry, skip] = actions.children;
+    if (screen.showModal) screen.showModal();
+    else screen.setAttribute("open", "");
+    screen.oncancel = (e) => e.preventDefault();
+    // Сцены слушают жесты даже на window. До первого кадра не даём им сменить главу.
+    const events = ["wheel", "touchstart", "touchmove", "touchend", "keydown"];
+    const guard = (e) => {
+      if (e.target.closest?.("concept-card")) return;
+      e.stopImmediatePropagation();
+      if (e.type === "wheel") e.preventDefault();
+    };
+    events.forEach((type) => addEventListener(type, guard, { capture: true, passive: false }));
+    retry.onclick = () => location.reload();
+    const slow = setTimeout(() => {
+      message.textContent = "Загрузка идёт дольше обычного";
+      actions.hidden = false;
+    }, 12000);
+    let closing = false;
+    function failed() {
+      if (closing) return;
+      clearTimeout(slow);
+      message.textContent = "Не удалось загрузить страницу целиком";
+      actions.hidden = false;
+    }
+    function ready() {
+      if (closing) return;
+      closing = true;
+      clearTimeout(slow);
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          const close = () => {
+            events.forEach((type) => removeEventListener(type, guard, true));
+            screen.close?.();
+            screen.remove();
+            document.querySelector("[data-keys], #scroller")?.focus({ preventScroll: true });
+          };
+          if (!screen.animate || matchMedia("(prefers-reduced-motion: reduce)").matches)
+            return close();
+          screen.animate([{ opacity: 1 }, { opacity: 0 }], 280).onfinish = close;
+        }),
+      );
+    }
+    async function decode(img) {
+      if (!img.complete)
+        await new Promise((resolve) => {
+          img.addEventListener("load", resolve, { once: true });
+          img.addEventListener("error", resolve, { once: true });
+        });
+      if (img.naturalWidth) await img.decode?.().catch(() => {});
+      else img.style.visibility = "hidden";
+    }
+    // Обложка доступна до запуска 3D. Снимаем модальность, оставляя защиту от перелистывания.
+    async function preview(img) {
+      await decode(img);
+      if (closing || !img.naturalWidth) return;
+      screen.classList.add("preview");
+      if (screen.close) {
+        screen.close();
+        screen.show();
+      }
+      img.closest("#cover").removeAttribute("aria-hidden");
+      if (actions.hidden) message.textContent = "Загружаем анимацию…";
+    }
+    // «Продолжить» запускает тот же сценарий, даже если сеть зависла во время decode().
+    async function image(img, prepare) {
+      if (closing) return;
+      skip.hidden = false;
+      const requested = new Promise((resolve) => {
+        skip.onclick = () => resolve(true);
+      });
+      const manual = await Promise.race([decode(img), requested]);
+      if (closing || (!img.isConnected && img.parentNode)) return;
+      if (!manual && !img.naturalWidth) {
+        failed();
+        await requested;
+      }
+      if (prepare) {
+        clearTimeout(slow);
+        await Promise.race([prepare({ message, actions, retry, skip }), requested]);
+      }
+      ready();
+    }
+    return { image, preview, ready, failed };
+  })();
+</script>
+<!-- boot:end -->
 <div class="area" id="area"><div class="devbox" id="devbox"></div></div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 
@@ -449,8 +669,10 @@ function build(){
   frames.forEach(function(f){ STOPS.push({px:f.s*VH,id:f.id,at:'s'}); if(f.e!==f.s) STOPS.push({px:f.e*VH,id:f.id,at:'e'}); });
   FREE = (END+1)*VH; STOPS.push({px:FREE,id:'free',at:'s'});
   applyFlags(); wire(); fit(); render();
-  // first screen immediately; the rest loads in the background
-  setTimeout(loadRest, 350);
+  const current = site;
+  firstFrame.image(stage.querySelector('.fr.hero img')).then(() => {
+    if (site === current) loadRest();
+  });
   if(!S.rm && !S.lite){ site.classList.add('dawn'); requestAnimationFrame(function(){requestAnimationFrame(function(){ site.classList.add('waking'); site.classList.remove('dawn'); setTimeout(function(){ site && site.classList.remove('waking'); }, 3200); });}); }
   settle();
 }
@@ -465,6 +687,7 @@ function applyFlags(){
 function fit(){
   var pm = pickMode();
   if(site && (pm.mode!==S.mode || Math.abs(pm.H-MODES[S.mode].H)>2)){ rebuildKeep(); return; }
+  document.documentElement.style.setProperty('--unit', pm.sc+'px');
   S.scale = pm.sc; if(site) site.style.transform = 'scale('+pm.sc+')';
 }
 
@@ -543,6 +766,7 @@ function render(){
   // HUD, rail, counter
   var onPaper = y >= FREE - 60;
   var hudEl=$('#hud'); hudEl.classList.toggle('paper',onPaper);
+  hudEl.toggleAttribute('data-cc-row', onPaper && !S.cardOpen);
   var fi = nearestFrameIdx(t), sec = onPaper ? 'Как купить' : SEC[frames[fi].id];
   var hs=$('#hudSec'); var label = sec==='name' ? 'Дратва' : sec; if(hs.textContent!==label) hs.textContent=label;
   var framed = STOPS.length-1, si = 0, bd=1e9;
@@ -798,8 +1022,14 @@ function wire(){
   site.addEventListener('touchend', onTouchEnd, {passive:true});
   site.addEventListener('touchcancel', function(){ tY=null; }, {passive:true});
   wireScale();
-  // Бейдж «Концепт» уезжает за экран, пока открыты корзина и меню; окно карточки (например, при «Оформить») работает как обычно.
-  var ccSync = function(){ var mn=$('#menu'), cd=$('#card'); document.documentElement.classList.toggle('cc-off', !$('#cartSheet').hidden || (!!mn && !mn.hidden)); document.documentElement.classList.toggle('cc-card', !!cd && !cd.hidden); };
+  // Метка «Концепт» скрыта, пока открыты корзина и меню; окно карточки (например, при «Оформить») работает как обычно.
+  var ccSync = function(){
+    var menu = $('#menu'), card = $('#card'), hud = $('#hud');
+    document.documentElement.classList.toggle('cc-off', !$('#cartSheet').hidden || (menu && !menu.hidden));
+    document.documentElement.classList.toggle('cc-card', !card.hidden);
+    $('header',card).toggleAttribute('data-cc-row', !card.hidden);
+    hud.toggleAttribute('data-cc-row', card.hidden && hud.classList.contains('paper'));
+  };
   var ccObs = new MutationObserver(ccSync);
   ['#cartSheet','#menu','#card'].forEach(function(q){ var el=$(q); if(el) ccObs.observe(el,{attributes:true,attributeFilter:['hidden']}); });
   ccSync();
@@ -858,9 +1088,13 @@ function rebuildKeep(){
   render(); settle();
 }
 build();
-setTimeout(function(){ scroller.focus({preventScroll:true}); }, 50);
 })();
 </script>
-<script src="concept-card.js?v=d0dbf4ab" defer data-category="мастерская кожаных вещей" data-tone="dark" data-position="tr" data-order="#checkout"></script>
+<noscript><aside style="position:fixed;inset:auto 0 0;z-index:2147483647;max-height:90vh;overflow:auto;background:white;color:black;padding:18px;font:15px/1.5 system-ui">Демонстрационный сайт. Заказы и оплата недоступны.<br><strong>Владелец сайта — ООО «Интеллектуальные системы»</strong>
+<p>601657, Владимирская область, Александровский муниципальный округ, тер. СНТ Коттеджный поселок Наумово, д. 109</p>
+<p>Для обращений и заявлений правообладателей<br><a href="mailto:delta.msk@list.ru">delta.msk@list.ru</a></p><nav><a href="./pokaz-privacy.html#policy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a><br>
+<a href="./pokaz-privacy.html#cookies" target="_blank" rel="noopener noreferrer">Cookie</a><br>
+<a href="./pokaz-privacy.html#legal" target="_blank" rel="noopener noreferrer">Сведения об организации</a><br></nav></aside></noscript>
+<script src="concept-card.js?v=47b2d3ba" defer data-category="мастерская кожаных вещей" data-tone="dark" data-position="tr" data-order="#checkout"></script>
 </body>
 </html>
